@@ -44,7 +44,7 @@ The project uses a controlled virtualized environment to implement, assess, moni
 | Lab | Project | Status |
 |---|---|---|
 | MHS-01 | Enterprise Infrastructure | In Progress — Baseline Established |
-| MHS-02 | Employee Identity Provisioning | In Progress |
+| MHS-02 | [Employee Identity Provisioning](MHS-02-Identity-Provisioning/README.md) | Completed — governance follow-ups open |
 | MHS-03 | Role-Based Access Control | Planned |
 | MHS-04 | Identity Lifecycle Management | Planned |
 | MHS-05 | Group Policy and Endpoint Hardening | Planned |
@@ -56,6 +56,43 @@ The project uses a controlled virtualized environment to implement, assess, moni
 | MHS-11 | Incident Response | Planned |
 | MHS-12 | Vulnerability Management | Planned |
 | MHS-13 | Internal Security Audit | Planned |
+| MHS-14 | Cloud Infrastructure and Security | Planned |
+| MHS-15 | Infrastructure Automation | Planned |
+| MHS-16 | DevSecOps and Secure CI/CD | Planned |
+| MHS-17 | Container and Kubernetes Security | Planned |
+| MHS-18 | Machine Learning Infrastructure Security | Planned |
+| MHS-19 | AI and LLM Security | Planned |
+| MHS-20 | Enterprise MLSecOps and AI Security Architecture | Planned |
+
+## Career-Aligned Implementation Plan
+
+Immediate employment focus (January 2027 target): IAM Analyst, Junior GRC Analyst, SOC Analyst and Systems Administrator. Prioritize MHS-02 through MHS-04, access governance, audit evidence and monitoring alongside certification preparation and coursework.
+
+Intermediate focus: Identity Security Engineer, Cloud Security Engineer and DevSecOps Engineer. Long-term focus: AI Security Engineer and Principal AI Security Engineer. Engineering leadership requires professional experience beyond this lab.
+
+| Planned module | Technologies and portfolio deliverables |
+|---|---|
+| MHS-03 | AD RBAC, AGDLP, PowerShell, access matrix, simulated approval workflow, allowed/denied access tests, group-change audit evidence |
+| MHS-04 | Joiner/mover/leaver workflows, PowerShell, Python validation, deprovisioning and reconciliation tests |
+| MHS-06–07 | Microsoft Entra ID where feasible, SSO/MFA, access reviews and entitlement governance |
+| MHS-08–13 | Risk register, control mapping, Wazuh monitoring, incident response, vulnerability remediation and audit reporting |
+| MHS-14 | AWS and Microsoft Entra ID; cloud IAM, logging, network isolation and cost controls |
+| MHS-15 | Terraform, Python, Linux and Git; reproducible infrastructure and policy validation |
+| MHS-16 | GitHub Actions, Docker, CI/CD; secret, dependency and image scanning; pipeline security gates |
+| MHS-17 | Kubernetes RBAC, network policies, workload identities and secrets management |
+| MHS-18 | Python, PyTorch and MLflow; isolated training environment, model artifact integrity and access controls |
+| MHS-19 | LLM security, prompt injection tests on owned models, AI threat modeling and data protection |
+| MHS-20 | MLSecOps, model supply-chain controls, secure deployment pipelines, monitoring and AI governance |
+
+## Next Lab — MHS-03: Role-Based Access Control
+
+Begin with a read-only inventory and an access matrix for the nine existing workforce identities. Review Sarah Mitchell's custom membership, Sophia Hayes's pending contractor access, the existing standard group description and resource permissions before changing access. Use synthetic files, explicit role approvals, least privilege and positive/negative access tests. Preserve existing accounts and the original module structure.
+
+Planned evidence: architecture diagram, sanitized scripts and sample data, automated assertions, risk register, access approvals, numbered screenshots and reproducible GitHub documentation. Never publish credentials or live secrets. Cloud services must use owned sandbox accounts, spending controls and authorized isolated resources.
+
+## Current Implementation Checkpoint
+
+MHS-02 Phase B9: eight automated accounts created, nine workforce identities reconciled, seven regular employees assigned the custom baseline group, and one representative first-logon authentication test completed. Contractor approval, Sarah's custom membership, effective resource permissions and publication of sanitized source remain open. MHS-03 is planned; no RBAC implementation is claimed yet.
 
 ## Security Frameworks
 
