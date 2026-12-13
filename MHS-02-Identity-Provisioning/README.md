@@ -2,7 +2,9 @@
 
 **Date initiated:** November 28, 2026
 
-**Status:** In Progress
+**Status:** Completed through Phase B9 — governance follow-ups remain open
+
+**Last updated:** December 12, 2026
 
 ## Objective
 
@@ -66,7 +68,36 @@ Manniesoma Health Systems requires a standardized onboarding process that suppor
 | Departmental OU validation | Completed |
 | PowerShell provisioning automation | Script developed; dry-run successful |
 
-The dry run did not create additional employee accounts. Automated workforce provisioning and employee authentication testing are not yet recorded as completed.
+The Phase B8 dry run did not create additional employee accounts. Phase B9 subsequently executed the approved roster.
+
+## Implementation Progress — Phase B9
+
+| Activity | Verified outcome |
+|---|---|
+| Script and roster inspection | Original files preserved; pre-execution dry run passed |
+| Automated provisioning | 8 new identities created; 8 successful audit records; 0 reported failures |
+| Duplicate prevention | Repeat dry run rejected first existing identity before account creation |
+| Workforce verification | 9 enabled identities, MHS-1001 through MHS-1009; departmental OU placement verified |
+| Baseline group assignment | 7 new regular employees added to GG_Standard_Users; existing student01 membership preserved |
+| Credential controls | All 9 accounts required password change before authentication testing; no password-never-expires or cannot-change-password flags |
+| Workstation trust | WIN11-CLIENT01 domain membership and secure channel verified |
+| Authentication | James Carter completed first-logon password change and authenticated; standard group present in session token |
+| Reconciliation | 8 CSV identities each matched one AD record with matching department/title and enabled status; Sarah verified separately |
+
+```mermaid
+flowchart LR
+    HR[Simulated HR CSV] --> V[Validate roster and OUs]
+    V --> D[Duplicate checks]
+    D --> P[PowerShell provisioning]
+    P --> AD[Active Directory]
+    P --> L[CSV audit log]
+    AD --> G[Baseline group assignment]
+    G --> W[Windows 11 logon test]
+    AD --> R[Workforce reconciliation]
+    HR --> R
+```
+
+The original provisioning script uses an explicit Apply switch, secure interactive password input, disabled-first account creation, mandatory password change and transaction logging. The script was not modified. Group assignment was performed separately with a WhatIf preview.
 
 ## Security Findings and Remediation
 
@@ -76,6 +107,14 @@ The dry run did not create additional employee accounts. Automated workforce pro
 | Duplicate workforce identities | Potential identity integrity risk | Reconciliation and duplicate detection performed |
 | Incorrect departmental OU placement | Potential access governance risk | Departmental OU paths validated |
 | Unintended changes during automation | Potential operational risk | Dry-run testing performed before workforce provisioning |
+
+| Missing explicit baseline assignment in script | Access provisioning gap | Seven regular employees assigned separately; script enhancement planned |
+| Sarah's custom group membership | Access review required | Account preserved; evaluate in MHS-03 |
+| Contractor access | Approval pending | Sophia remains enabled with default Domain Users membership; custom access withheld; review expiry and resource access |
+| Group description absent | Governance documentation gap | Review in MHS-03 |
+| Effective resource permissions | Not established by membership alone | Positive and negative authorization tests planned for MHS-03 |
+| Partial provisioning after failure | Operational risk | Script halts on failure; recovery workflow not tested |
+| Workstation VirtIO serial driver | Code 52 signature/load failure | Signed driver installed; device OK; clipboard transfer and service restart persistence verified; Balloon driver final health unverified |
 
 These are educational assessments, not formal compliance findings.
 
@@ -131,18 +170,87 @@ These are educational assessments, not formal compliance findings.
 
 ![Provisioning dry-run success](screenshots/10-provisioning-dry-run-success.png)
 
+## Phase B9 Evidence
+
+### 11 — Provisioning file verification
+
+![provisioning file verification](screenshots/11-provisioning-file-verification.png)
+
+### 12 — Pre execution dry run
+
+![pre execution dry run](screenshots/12-pre-execution-dry-run.png)
+
+### 13 — Automated workforce provisioning
+
+![automated workforce provisioning](screenshots/13-automated-workforce-provisioning.png)
+
+### 14 — Provisioning audit log verification
+
+![provisioning audit log verification](screenshots/14-provisioning-audit-log-verification.png)
+
+### 15 — Duplicate provisioning prevention
+
+![duplicate provisioning prevention](screenshots/15-duplicate-provisioning-prevention.png)
+
+### 16 — Workforce identity verification
+
+![workforce identity verification](screenshots/16-workforce-identity-verification.png)
+
+### 17 — Departmental ou placement verification
+
+![departmental ou placement verification](screenshots/17-departmental-ou-placement-verification.png)
+
+### 18 — Workforce baseline group audit
+
+![workforce baseline group audit](screenshots/18-workforce-baseline-group-audit.png)
+
+### 19 — Standard users group review
+
+![standard users group review](screenshots/19-standard-users-group-review.png)
+
+### 20 — Baseline membership dry run
+
+![baseline membership dry run](screenshots/20-baseline-membership-dry-run.png)
+
+### 21 — Baseline membership assignment
+
+![baseline membership assignment](screenshots/21-baseline-membership-assignment.png)
+
+### 22 — Workforce password control verification
+
+![workforce password control verification](screenshots/22-workforce-password-control-verification.png)
+
+### 23 — Workstation domain trust verification
+
+![workstation domain trust verification](screenshots/23-workstation-domain-trust-verification.png)
+
+### 24 — First logon password change enforcement
+
+![first logon password change enforcement](screenshots/24-first-logon-password-change-enforcement.png)
+
+### 25 — Employee authentication verification
+
+![employee authentication verification](screenshots/25-employee-authentication-verification.png)
+
+### 26 — Automated workforce reconciliation
+
+![automated workforce reconciliation](screenshots/26-automated-workforce-reconciliation.png)
+
+### 27 — Manual identity reconciliation
+
+![manual identity reconciliation](screenshots/27-manual-identity-reconciliation.png)
+
 ## Lessons Learned
 
 Provisioning failures should be investigated without weakening security policies. Validating source records, reconciling existing identities and checking OU destinations before executing automation reduces the risk of duplicate accounts and incorrect placement.
 
-## Next Milestone — Phase B9
+## Next Milestone — MHS-03: Role-Based Access Control
 
-- Execute automated workforce provisioning after reviewing the dry-run results.
-- Verify created accounts, identity attributes, OU placement and baseline membership.
-- Test authentication and mandatory password changes as appropriate.
-- Record evidence and reconcile results against the approved roster.
+Planned: define an access matrix, document approvals and exceptions, inspect existing group permissions, implement departmental role groups and AGDLP for synthetic file resources, test allowed and denied access using standard accounts, and collect audit evidence. Preserve the existing identities and infrastructure.
 
-Departmental security groups, role-based access control and employee lifecycle procedures remain future activities.
+Portfolio follow-ups: publish sanitized PowerShell source and sample CSV without secrets; add repeatable tests and structured risk documentation. These artifacts are planned, not claimed as completed.
+
+Authentication was tested with one representative employee only. Full resource-level least privilege and formal compliance have not been established.
 
 ## Scope
 
