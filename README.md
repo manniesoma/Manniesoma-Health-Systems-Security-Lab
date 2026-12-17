@@ -45,7 +45,7 @@ The project uses a controlled virtualized environment to implement, assess, moni
 |---|---|---|
 | MHS-01 | Enterprise Infrastructure | In Progress — Baseline Established |
 | MHS-02 | [Employee Identity Provisioning](MHS-02-Identity-Provisioning/README.md) | Completed — governance follow-ups open |
-| MHS-03 | Role-Based Access Control | Planned |
+| MHS-03 | [Role-Based Access Control](MHS-03-Role-Based-Access-Control/README.md) | Phase C3 completed — resource tests and governance pending |
 | MHS-04 | Identity Lifecycle Management | Planned |
 | MHS-05 | Group Policy and Endpoint Hardening | Planned |
 | MHS-06 | SSO and Multifactor Authentication | Planned |
@@ -84,15 +84,15 @@ Intermediate focus: Identity Security Engineer, Cloud Security Engineer and DevS
 | MHS-19 | LLM security, prompt injection tests on owned models, AI threat modeling and data protection |
 | MHS-20 | MLSecOps, model supply-chain controls, secure deployment pipelines, monitoring and AI governance |
 
-## Next Lab — MHS-03: Role-Based Access Control
+## Current Lab — MHS-03: Role-Based Access Control
 
-Begin with a read-only inventory and an access matrix for the nine existing workforce identities. Review Sarah Mitchell's custom membership, Sophia Hayes's pending contractor access, the existing standard group description and resource permissions before changing access. Use synthetic files, explicit role approvals, least privilege and positive/negative access tests. Preserve existing accounts and the original module structure.
+Phase C3 implemented nine new global departmental groups, nine domain-local resource groups, nine role memberships and nine AGDLP nesting relationships. Two separated administrative identities were created disabled. Automated membership validation passed 9/9 tests. Resource-level NTFS/SMB access enforcement, positive/negative tests, approvals, group-change monitoring and remediation remain open. [View the MHS-03 evidence](MHS-03-Role-Based-Access-Control/README.md).
 
-Planned evidence: architecture diagram, sanitized scripts and sample data, automated assertions, risk register, access approvals, numbered screenshots and reproducible GitHub documentation. Never publish credentials or live secrets. Cloud services must use owned sandbox accounts, spending controls and authorized isolated resources.
+MHS-04 identity lifecycle management is the next planned module after completing or explicitly carrying forward the MHS-03 follow-ups. Do not publish credentials or real secrets.
 
 ## Current Implementation Checkpoint
 
-MHS-02 Phase B9: eight automated accounts created, nine workforce identities reconciled, seven regular employees assigned the custom baseline group, and one representative first-logon authentication test completed. Contractor approval, Sarah's custom membership, effective resource permissions and publication of sanitized source remain open. MHS-03 is planned; no RBAC implementation is claimed yet.
+MHS-02 Phase B9: eight automated accounts created, nine workforce identities reconciled, seven regular employees assigned the custom baseline group, and one representative first-logon authentication test completed. MHS-03 Phase C3: nine departmental global groups and nine domain-local groups created, nine group nesting relationships verified, two disabled administrative identities created and automated RBAC membership validation passed 9/9. Contractor approval, Sarah's baseline exception, effective NTFS/SMB authorization, monitoring and publication of sanitized source remain open.
 
 ## Security Frameworks
 
