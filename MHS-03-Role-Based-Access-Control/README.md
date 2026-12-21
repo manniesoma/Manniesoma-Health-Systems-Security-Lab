@@ -279,4 +279,4 @@ The following images are linked using the exact existing GitHub filenames:
 - **Carry forward to MHS-04:** contractor sponsorship, expiration and approval workflow; post-disable session handling and lifecycle automation.
 - **Review remaining exceptions:** `GG_Standard_Users` description and direct entitlements; GPO impact; complete administrative delegation/local privilege scope; remote SMB and additional workforce authorization scenarios.
 
-**Next session starts at C6.1.** No need to repeat C3 or the successfully documented C4/C5 checks without a concrete configuration change or newly identified issue.
+
