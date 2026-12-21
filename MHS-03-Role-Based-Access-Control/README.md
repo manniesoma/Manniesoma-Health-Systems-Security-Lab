@@ -208,3 +208,75 @@ The screenshots below use the **exact filenames currently committed** to GitHub,
 ## Documentation notes
 
 Screenshot evidence records lab results as of December 17, 2026. All names and organizations in this lab are fictional. No real patient data or third-party systems were used.
+
+---
+
+## Progress update — December 20, 2026 (Phases C4–C5.3)
+
+**Current status:** Phases C3, C4 and C5.1–C5.3 completed to the scopes described below. **MHS-03 remains in progress; next checkpoint is C6.1 Security Auditing.**
+
+> **Progress supersedes historical checkpoint statements above.** Earlier C3 findings and the original December 17 evidence remain preserved as a point-in-time record. The newly implemented file resources and remediations are documented here; earlier statements that file access tests were not performed or Sarah's baseline membership is missing no longer describe the current state.
+
+### C4 — Resource permissions and authorization
+
+Eight synthetic departmental resource folders and SMB shares were configured on domain-joined **Windows 11 Pro VM 104 (MHS-CL01 / WIN11-CLIENT01)**, using `C:\MHS-Resources`. This is a **simulation**, not a production Windows file server. Existing AD groups were reused; contractor resource access was withheld pending approval.
+
+| Department / SMB share | Domain-local security group | Intended SMB access | Intended NTFS access |
+|---|---|---|---|
+| Billing / `MHS-Billing` | `DL_MHS_Billing_RW` | Change | Modify |
+| Clinical / `MHS-Clinical` | `DL_MHS_Clinical_RW` | Change | Modify |
+| Compliance / `MHS-Compliance` | `DL_MHS_Compliance_RO` | Read | Read & Execute |
+| HR / `MHS-HR` | `DL_MHS_HR_RW` | Change | Modify |
+| InfoSec / `MHS-InfoSec` | `DL_MHS_InfoSec_RW` | Change | Modify |
+| IT / `MHS-IT` | `DL_MHS_IT_RW` | Change | Modify |
+| Pharmacy / `MHS-Pharmacy` | `DL_MHS_Pharmacy_RW` | Change | Modify |
+| Physicians / `MHS-Physicians` | `DL_MHS_Physicians_RW` | Change | Modify |
+
+SMB share validation confirmed encryption enabled on all eight shares, intended departmental share permissions, and administrative full access. A targeted NTFS audit found **zero unexpected ACE principals** on the eight departmental folders and their synthetic test files. These scripted checks do **not** prove that all conceivable effective permissions or inherited external entitlements have been audited.
+
+| Validated check | Result |
+|---|---:|
+| Departmental synthetic folders/test files present | 8/8 |
+| Intended NTFS ACEs present | 8/8 |
+| SMB share permission/encryption assertions | 8/8 |
+| Targeted unexpected-principal ACE audit | 8/8 |
+| Sarah Mitchell (Clinical): read, write, and denied HR read/write | 4/4 |
+| David Foster (Compliance): allowed read, denied write, and denied Clinical read | 3/3 |
+| **C4 configuration and authorization assertions (excluding resource-presence checks)** | **31/31 PASS** |
+
+Clinical and Compliance access tests ran under **ordinary domain user sessions**, using SMB UNC paths against the Windows 11 lab machine. These demonstrate representative **positive and negative authorization** only; remote SMB reachability, comprehensive workforce coverage, and all possible ACL rights remain untested.
+
+### C5 — Identity governance findings and response
+
+| Control | Observed result | Remaining qualification |
+|---|---|---|
+| **C5.1 — Sarah Mitchell** | Membership in `GG_Standard_Users` added and verified (`True / PASS`) | A fresh user sign-in and the group's full direct entitlement/GPO review remain outside this test. |
+| **C5.2 — Sophia Hayes** | Previously enabled contractor account **disabled** (`Enabled=False`, containment **PASS**); AD description records pending authorization | Sponsor/manager, approved expiration date and authorization are still missing. Previously established sessions were not checked. Keep access withheld until governance requirements are met. |
+| **C5.3 — Privileged separation** | `adm.daniel.brooks` and `adm.olivia.bennett` remain **disabled** and separate from their enabled workforce accounts | AD authorization-group inspection showed no unexpected privileged group membership in the reviewed accounts; delegated AD rights and local admin assignments were not exhaustively tested. No privileged role activation is claimed. |
+
+These outcomes support least-privilege and identity governance demonstrations, **not** a healthcare compliance certification or independent audit.
+
+### C4–C5 evidence — committed screenshot paths
+
+The following images are linked using the exact existing GitHub filenames:
+
+| Screenshot | Evidence |
+|---|---|
+| [22 — Departmental resource creation](Screenshots/22-departmental-resource-creation.png) | Eight synthetic resource folders and test files |
+| [23 — NTFS permission validation](Screenshots/23-ntfs-permission-validation.png) | 8/8 intended ACL checks |
+| [24 — SMB permission validation](Screenshots/24-smb-permission-validation.png) | 8/8 encrypted share assertions |
+| [25 — NTFS least-privilege audit](Screenshots/25-ntfs-least-privilege-audit.png) | 8/8 targeted unexpected ACE checks |
+| [26 — Clinical authorization](Screenshots/26-clinical-authorization-testing.png) | Sarah: 4/4 allow/deny assertions |
+| [27 — Compliance authorization](Screenshots/27-compliance-authorization-testing.png) | David: 3/3 allow/deny assertions |
+| [28 — Baseline remediation](Screenshots/28-baseline-access-remediation.png) | Sarah's standard group membership confirmed |
+| [29 — Contractor containment](Screenshots/29-contractor-governance-validation.png) | Sophia disabled; missing manager/expiry documented |
+| [30 — Privileged identity separation](Screenshots/30-privileged-identity-separation.png) | Enabled workforce vs. disabled administrative identities and group review |
+
+### Open work / next session
+
+- **C6.1 — Security auditing:** validate relevant Windows Security log policy, log authorized group/account changes and representative access activity, and correlate with Wazuh where available.
+- **C6.2 — Final governance documentation:** resource owners and approval decisions, risk register and documented residual risks; sanitized, repeatable PowerShell scripts and finalized evidence links.
+- **Carry forward to MHS-04:** contractor sponsorship, expiration and approval workflow; post-disable session handling and lifecycle automation.
+- **Review remaining exceptions:** `GG_Standard_Users` description and direct entitlements; GPO impact; complete administrative delegation/local privilege scope; remote SMB and additional workforce authorization scenarios.
+
+**Next session starts at C6.1.** No need to repeat C3 or the successfully documented C4/C5 checks without a concrete configuration change or newly identified issue.
